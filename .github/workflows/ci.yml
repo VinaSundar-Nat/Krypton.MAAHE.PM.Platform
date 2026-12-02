@@ -1,0 +1,35 @@
+name: ci
+
+# Offline CI: no AWS credentials, no model calls (aws_integration and eval markers excluded).
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.8.8"
+          enable-cache: true
+      - name: Install (locked)
+        run: uv sync --locked --all-groups
+      - name: Lint
+        run: |
+          uv run ruff check .
+          uv run ruff format --check .
+      - name: Type check
+        run: uv run mypy
+      - name: Guard against pgvector (ADR-0007)
+        run: |
+          if grep -RniE 'create extension( if not exists)? +"?vector"?' infra/migrations src; then
+            echo "pgvector is not permitted (ADR-0007)"; exit 1
+          fi
+      - name: Tests (offline)
+        run: uv run pytest -m "not aws_integration and not eval" --cov --cov-report=term-missing

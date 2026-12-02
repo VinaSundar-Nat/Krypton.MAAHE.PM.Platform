@@ -1,0 +1,31 @@
+name: aws-integration
+
+# Opt-in live S3 Vectors tests (02-rag.md tier 3). Manual trigger only; isolated dev resources.
+# Fails clearly when credentials/resources are missing — never falls back to FAISS.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write  # OIDC to a least-privilege dev role; no long-lived keys
+
+jobs:
+  aws-integration:
+    runs-on: ubuntu-latest
+    environment: aws-dev
+    env:
+      VECTOR_STORE_BACKEND: s3vectors
+      AWS_REGION: ${{ vars.AWS_REGION }}
+      S3_VECTORS_BUCKET: ${{ vars.S3_VECTORS_BUCKET }}
+      S3_VECTORS_INDEX: ${{ vars.S3_VECTORS_INDEX }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.8.8"
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_DEV_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - run: uv sync --locked --all-groups
+      - run: uv run pytest -m aws_integration

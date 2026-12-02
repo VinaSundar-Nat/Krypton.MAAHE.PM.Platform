@@ -2,7 +2,7 @@
 
 Modular Python monorepo for a human-supervised portfolio research and allocation workflow. **Decision support only** — no live trading.
 
-> **Status: Phase 0 (M0).** This repository currently contains architecture documentation only. The code scaffold, CI, verification spikes and ADRs are M0 work in progress; see [09-build-order](docs/architecture/09-build-order.md).
+> **Status: Phase 0 (M0).** The code scaffold is in place: target layout, `uv` project with pinned dependency groups, typed settings stub and offline CI. No product code yet. Verification spikes and ADRs are M0 work in progress; see [09-build-order](docs/architecture/09-build-order.md).
 
 > Contributors and Claude Code: read [`CLAUDE.md`](CLAUDE.md) first. Detailed design lives in [`docs/architecture/`](docs/architecture/).
 

@@ -1,0 +1,24 @@
+# Local services only. Every host port binds 127.0.0.1 (CLAUDE.md §7: no public endpoint).
+# Bring each service up only at the milestone that needs it (09-build-order.md):
+#   PostgreSQL from M1 (ADR-0007, no pgvector) · Phoenix from M11 (ADR-0009) · Redis from M12 (ADR-0008).
+# Phoenix and Redis are deliberately absent until their ADRs are Accepted.
+
+services:
+  postgres:
+    image: postgres:17  # major pinned; record the exact version in ADR-0007 at M0
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-portfolio}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-portfolio}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pgdata:

@@ -3,7 +3,7 @@
 Source of truth for Claude Code and contributors. This file holds **rules, invariants and pointers only**.
 Detail lives in `docs/architecture/`. Read the relevant doc **before** working in that area (do not load them all).
 
-**Current phase: M0 (Phase 0).** The repo holds documentation only. Paths named below (`src/`, `prompts/`, `evals/`, `.claude/skills/`, …) are the *target* layout from `docs/architecture/10-repository-layout.md`, not existing code. All ADRs are Proposed.
+**Current phase: M0 (Phase 0).** The repo holds documentation plus the M0 scaffold: the directory layout from `docs/architecture/10-repository-layout.md` (empty packages and placeholders), `pyproject.toml`/`uv.lock` with pinned per-milestone dependency groups, the `settings.py` stub and CI. No product code exists yet. All ADRs are Proposed.
 
 ## 1. Product intent
 
