@@ -44,6 +44,10 @@ uv run pytest -m "not aws_integration and not eval"
 - Safe defaults: `VECTOR_STORE_BACKEND=faiss`, `TRADING_MODE=paper`, `ENABLE_BROKER_WRITES=false`, `OPERATOR_ID=local-operator`. Do not change these to connect a live brokerage.
 - Live S3 Vectors tests are opt-in: set `VECTOR_STORE_BACKEND=s3vectors`, a region, bucket and index, and use a development AWS profile.
 
+## How we build: design-first with EGM
+
+Every feature is designed before it's built, using Google's [Elephant-Goldfish Model](https://github.com/google/elephant-goldfish-model). An agent with full project context drafts a design document, and fresh agents with no prior context review it. A human then approves it in a PR before any code is written. Designs are grouped in two-week sprint folders and indexed in [`docs/designs/SITEMAP.md`](docs/designs/SITEMAP.md). Workflow, conventions and setup: [`docs/egm-process.md`](docs/egm-process.md).
+
 ## Documentation map
 
 | Topic | Doc |
@@ -60,6 +64,8 @@ uv run pytest -m "not aws_integration and not eval"
 | Repository layout | [10-repository-layout](docs/architecture/10-repository-layout.md) |
 | Phase 0 spikes | [phase0-spikes](docs/phase0-spikes.md) |
 | ADRs | [docs/decisions](docs/decisions/README.md) |
+| EGM design process and setup | [egm-process](docs/egm-process.md) |
+| Feature designs and sprint plans | [docs/designs/SITEMAP.md](docs/designs/SITEMAP.md) |
 
 ## Status and scope
 
