@@ -1,0 +1,5 @@
+# EGM working drafts and intermediate review reports (approved designs live in docs/designs/)
+.dev/
+
+# OS
+.DS_Store
