@@ -1,0 +1,123 @@
+[project]
+name = "portfolio-platform"
+version = "0.0.0"
+description = "Auditable, human-supervised portfolio research and allocation workflow (decision support only; paper mode)."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = { text = "Proprietary" }
+# Core runtime: contracts and typed settings only. Everything else is added per milestone
+# through the dependency groups below (CLAUDE.md §6: bring each dependency in only when needed).
+dependencies = [
+    "pydantic==2.14.4",
+    "pydantic-settings==2.16.3",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/portfolio_platform"]
+
+# ---------------------------------------------------------------------------
+# Dependency groups. Version pins are exact (CLAUDE.md §6, phase0-spikes.md
+# "Version pins"). Groups gated by a Proposed ADR are pinned for Phase 0 spikes
+# and must not be relied on in production code until that ADR is Accepted.
+# ---------------------------------------------------------------------------
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+    "pytest-asyncio==1.5.0",
+    "pytest-cov==7.1.0",
+    "hypothesis==6.170.27",
+    "ruff==0.17.6",
+    "mypy==2.4.1",
+]
+# M1+ — PostgreSQL catalogue, migrations, checkpoints (ADR-0007; no pgvector).
+persistence = [
+    "sqlalchemy[asyncio]==2.1.9",
+    "psycopg[binary]==3.3.9",
+    "alembic==1.20.1",
+]
+# M2 — local in-memory vector index, dev/tests only (ADR-0007).
+rag-local = [
+    "faiss-cpu==1.16.0",
+    "numpy==2.5.5",
+]
+# M3/M4 — S3 Vectors backend; pin must include the s3vectors client (Spike 4 / ADR-0005).
+aws = [
+    "boto3==1.44.17",
+]
+# M5 — RAG evaluation (Ragas + deterministic checks).
+evals = [
+    "ragas==0.4.4",
+]
+# M8 — MCP tool servers.
+mcp = [
+    "mcp==2.3.0",
+]
+# M9 — ADK agents, A2A, Prompty assets (Spikes 1–3 / ADR-0001..0003).
+# Prompty: jinja2 extra only; no model-provider extras (04-skills-and-prompts.md).
+agents = [
+    "google-adk==2.15.1",
+    "a2a-sdk==1.4.0",
+    "prompty[jinja2]==2.1.0",
+]
+# M10 — LangGraph orchestration + PostgreSQL checkpointer (Spike 3 / ADR-0003, ADR-0007).
+orchestrator = [
+    "langgraph==1.2.25",
+    "langgraph-checkpoint-postgres==3.2.1",
+]
+# OpenTelemetry instrumentation (ADR-0007). Backend (Phoenix) is ADR-0009, decided at M11.
+observability = [
+    "opentelemetry-api==1.45.2",
+    "opentelemetry-sdk==1.45.2",
+    "opentelemetry-exporter-otlp==1.45.2",
+]
+# Private API entry point (apps/api). Loopback only; no public ingress.
+api = [
+    "fastapi==0.165.0",
+    "uvicorn==0.55.0",
+]
+# Not yet added: redis (ADR-0008, decided at M12), arize-phoenix (ADR-0009, decided at M11).
+
+[tool.uv]
+default-groups = ["dev"]
+
+# ---------------------------------------------------------------------------
+# Tooling
+# ---------------------------------------------------------------------------
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests", "evals/tests"]
+addopts = ["-ra", "--strict-markers", "--strict-config", "--import-mode=importlib"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+markers = [
+    "aws_integration: live AWS tests (opt-in; never fall back to FAISS)",
+    "eval: model-calling evaluation suites (opt-in)",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "apps", "tests", "evals"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "RUF", "DTZ"]
+ignore = []
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]
+"evals/**" = ["S101"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+mypy_path = "src"
+packages = ["portfolio_platform"]
+plugins = ["pydantic.mypy"]
+
+[tool.coverage.run]
+source = ["portfolio_platform"]
+branch = true
