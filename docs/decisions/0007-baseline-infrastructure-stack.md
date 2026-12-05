@@ -39,3 +39,31 @@ The architecture docs already assume a baseline stack, but no ADR records why. `
 
 ## Verification (evidence, versions pinned)
 _Pin PostgreSQL major version, `psycopg`/SQLAlchemy, the LangGraph PostgreSQL checkpointer, `faiss-cpu` and the OpenTelemetry SDK in `pyproject.toml`, and record the versions here at M0._
+
+### Migration tool: Alembic 1.20.1 (Liquibase rejected)
+
+Pinned in the `persistence` group: `alembic==1.20.1`, `sqlalchemy[asyncio]==2.1.9`, `psycopg[binary]==3.3.9`. The design that first uses it is `docs/designs/sprint-01_2026-12-24/rag-catalogue.md`.
+
+| Factor | Alembic 1.20.1 | Liquibase Community 5.x |
+|---|---|---|
+| Runtime | Python; installed with uv like the rest of the stack | Needs a JVM in CI, compose and images: a new infrastructure dependency (§6) |
+| Schema source of truth | Autogenerates from the typed SQLAlchemy 2.1 models | Cannot read SQLAlchemy models; needs a second, hand-kept changelog |
+| License | MIT | FSL-1.1-ALv2 since 5.0 (Sept 2025): not OSI open source; each release becomes Apache 2.0 after two years |
+| Grants, triggers, views | `op.execute()` | `sql` changesets |
+| Rollback | Hand-written `downgrade()`, tested | Generated for simple changes; raw SQL needs explicit rollback |
+| Tamper detection of applied migrations | None built in | Per-changeset checksums |
+| Concurrent-run lock | None built in | `DATABASECHANGELOGLOCK` table |
+| Drift detection | `alembic check` (models vs DB) | `diff`; governance and drift reports are in the commercial Secure edition |
+| Multi-database support | Weaker; not needed (PostgreSQL only) | Strong; not needed |
+
+**Decision:** Alembic. Both tools meet the requirements: reversible migrations, apply on an empty DB, hand-written grants and views, and blocking `CREATE EXTENSION vector`. Liquibase's advantages are support for many databases and enterprise governance, neither of which is a measured need. Its costs are a JVM, two schema definitions and an FSL license review.
+
+**Required controls**, which close the gaps Liquibase would otherwise fill:
+1. `env.py` takes `pg_advisory_xact_lock` before running migrations (replaces the lock table).
+2. CI fails if a migration file already on `main` is modified; only added files are allowed (replaces checksums).
+3. CI runs `alembic check` against compose PostgreSQL (drift).
+4. CI runs `upgrade head` → `downgrade base` → `upgrade head` on an empty DB.
+5. CI fails unless `alembic heads` returns exactly one head (single history line).
+6. Tables owned by the LangGraph PostgreSQL checkpointer (created by its `.setup()`, M10) live in a separate schema and are excluded from autogenerate.
+
+**To verify before Acceptance:** the official changelog entries for Alembic 1.20.0/1.20.1. A secondary source says 1.20.0 dropped SQLAlchemy 1.4 support, which does not affect the 2.1.9 pin.
