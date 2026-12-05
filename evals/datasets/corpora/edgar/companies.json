@@ -1,0 +1,756 @@
+{
+  "schema_version": "1.0.0",
+  "feed_id": "edgar-us-issuer-disclosures",
+  "corpus_version": "edgar-sample-v0.1",
+  "status": "non-production",
+  "source_spec": "source.json",
+  "generated_at": "2026-12-03T04:11:17+00:00",
+  "selection": {
+    "requested": 10,
+    "returned": 10,
+    "ordering": "SEC company_tickers.json order (approximately by market value), deduplicated by CIK.",
+    "diversified": true,
+    "by_sic_division": {
+      "finance_insurance_real_estate": 1,
+      "manufacturing": 5,
+      "retail_trade": 1,
+      "services": 3
+    },
+    "ineligible_skipped": []
+  },
+  "companies": [
+    {
+      "entity_id": "cik:0000320193",
+      "cik": "0000320193",
+      "name": "Apple Inc.",
+      "tickers": [
+        "AAPL"
+      ],
+      "primary_ticker": "AAPL",
+      "exchanges": [
+        "Nasdaq"
+      ],
+      "sic": "3571",
+      "sic_description": "Electronic Computers",
+      "sic_division": "manufacturing",
+      "fiscal_year_end": "0925",
+      "filer_category": "Large accelerated filer",
+      "state_of_incorporation": "CA",
+      "jurisdiction": "US",
+      "filings": {
+        "10-K": {
+          "form": "10-K",
+          "accession_number": "0000320193-26-000026",
+          "filing_date": "2026-11-03",
+          "report_date": "2026-09-26",
+          "accepted_at": "2026-11-03T13:05:15.000Z",
+          "primary_document": "aapl-20260926.htm",
+          "items": [],
+          "source_uri": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+          "filing_index_uri": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/",
+          "target_sections": [
+            "Item 1. Business",
+            "Item 1A. Risk Factors",
+            "Item 7. Management's Discussion and Analysis",
+            "Item 7A. Quantitative and Qualitative Disclosures About Market Risk"
+          ]
+        },
+        "10-Q": {
+          "form": "10-Q",
+          "accession_number": "0000320193-26-000020",
+          "filing_date": "2026-07-31",
+          "report_date": "2026-06-27",
+          "accepted_at": "2026-07-31T10:01:02.000Z",
+          "primary_document": "aapl-20260627.htm",
+          "items": [],
+          "source_uri": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000020/aapl-20260627.htm",
+          "filing_index_uri": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000020/",
+          "target_sections": [
+            "Part I Item 2. Management's Discussion and Analysis",
+            "Part II Item 1A. Risk Factors"
+          ]
+        },
+        "8-K": {
+          "form": "8-K",
+          "accession_number": "0000320193-26-000024",
+          "filing_date": "2026-11-02",
+          "report_date": "2026-11-02",
+          "accepted_at": "2026-11-02T21:30:23.000Z",
+          "primary_document": "aapl-20261102.htm",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "source_uri": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000024/aapl-20261102.htm",
+          "filing_index_uri": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000024/",
+          "target_sections": [
+            "Item 2.02. Results of Operations and Financial Condition",
+            "Item 7.01. Regulation FD Disclosure",
+            "Exhibit 99.1 (issuer press release)"
+          ]
+        }
+      }
+    },
+    {
+      "entity_id": "cik:0001045810",
+      "cik": "0001045810",
+      "name": "NVIDIA CORP",
+      "tickers": [
+        "NVDA"
+      ],
+      "primary_ticker": "NVDA",
+      "exchanges": [
+        "Nasdaq"
+      ],
+      "sic": "3674",
+      "sic_description": "Semiconductors & Related Devices",
+      "sic_division": "manufacturing",
+      "fiscal_year_end": "0131",
+      "filer_category": "Large accelerated filer",
+      "state_of_incorporation": "DE",
+      "jurisdiction": "US",
+      "filings": {
+        "10-K": {
+          "form": "10-K",
+          "accession_number": "0001045810-26-000021",
+          "filing_date": "2026-02-25",
+          "report_date": "2026-01-25",
+          "accepted_at": "2026-02-25T21:42:19.000Z",
+          "primary_document": "nvda-20260125.htm",
+          "items": [],
+          "source_uri": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+          "filing_index_uri": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/",
+          "target_sections": [
+            "Item 1. Business",
+            "Item 1A. Risk Factors",
+            "Item 7. Management's Discussion and Analysis",
+            "Item 7A. Quantitative and Qualitative Disclosures About Market Risk"
+          ]
+        },
+        "10-Q": {
+          "form": "10-Q",
+          "accession_number": "0001045810-26-000075",
+          "filing_date": "2026-08-26",
+          "report_date": "2026-07-26",
+          "accepted_at": "2026-08-26T20:36:00.000Z",
+          "primary_document": "nvda-20260726.htm",
+          "items": [],
+          "source_uri": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm",
+          "filing_index_uri": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/",
+          "target_sections": [
+            "Part I Item 2. Management's Discussion and Analysis",
+            "Part II Item 1A. Risk Factors"
+          ]
+        },
+        "8-K": {
+          "form": "8-K",
+          "accession_number": "0001045810-26-000088",
+          "filing_date": "2026-11-17",
+          "report_date": "2026-11-17",
+          "accepted_at": "2026-11-17T21:20:51.000Z",
+          "primary_document": "nvda-20261117.htm",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "source_uri": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/nvda-20261117.htm",
+          "filing_index_uri": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/",
+          "target_sections": [
+            "Item 2.02. Results of Operations and Financial Condition",
+            "Item 7.01. Regulation FD Disclosure",
+            "Exhibit 99.1 (issuer press release)"
+          ]
+        }
+      }
+    },
+    {
+      "entity_id": "cik:0001652044",
+      "cik": "0001652044",
+      "name": "Alphabet Inc.",
+      "tickers": [
+        "GOOGL",
+        "GOOG",
+        "GOOGM",
+        "GOOGN"
+      ],
+      "primary_ticker": "GOOGL",
+      "exchanges": [
+        "Nasdaq",
+        "Nasdaq",
+        "Nasdaq",
+        "Nasdaq"
+      ],
+      "sic": "7370",
+      "sic_description": "Services-Computer Programming, Data Processing, Etc.",
+      "sic_division": "services",
+      "fiscal_year_end": "1231",
+      "filer_category": "Large accelerated filer",
+      "state_of_incorporation": "DE",
+      "jurisdiction": "US",
+      "filings": {
+        "10-K": {
+          "form": "10-K",
+          "accession_number": "0001652044-26-000018",
+          "filing_date": "2026-02-05",
+          "report_date": "2025-12-31",
+          "accepted_at": "2026-02-05T02:56:03.000Z",
+          "primary_document": "goog-20251231.htm",
+          "items": [],
+          "source_uri": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm",
+          "filing_index_uri": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/",
+          "target_sections": [
+            "Item 1. Business",
+            "Item 1A. Risk Factors",
+            "Item 7. Management's Discussion and Analysis",
+            "Item 7A. Quantitative and Qualitative Disclosures About Market Risk"
+          ]
+        },
+        "10-Q": {
+          "form": "10-Q",
+          "accession_number": "0001652044-26-000084",
+          "filing_date": "2026-10-29",
+          "report_date": "2026-09-30",
+          "accepted_at": "2026-10-29T00:29:06.000Z",
+          "primary_document": "goog-20260930.htm",
+          "items": [],
+          "source_uri": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm",
+          "filing_index_uri": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/",
+          "target_sections": [
+            "Part I Item 2. Management's Discussion and Analysis",
+            "Part II Item 1A. Risk Factors"
+          ]
+        },
+        "8-K": {
+          "form": "8-K",
+          "accession_number": "0001652044-26-000080",
+          "filing_date": "2026-10-28",
+          "report_date": "2026-10-28",
+          "accepted_at": "2026-10-28T20:01:33.000Z",
+          "primary_document": "goog-20261028.htm",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "source_uri": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/goog-20261028.htm",
+          "filing_index_uri": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/",
+          "target_sections": [
+            "Item 2.02. Results of Operations and Financial Condition",
+            "Item 7.01. Regulation FD Disclosure",
+            "Exhibit 99.1 (issuer press release)"
+          ]
+        }
+      }
+    },
+    {
+      "entity_id": "cik:0000789019",
+      "cik": "0000789019",
+      "name": "MICROSOFT CORP",
+      "tickers": [
+        "MSFT"
+      ],
+      "primary_ticker": "MSFT",
+      "exchanges": [
+        "Nasdaq"
+      ],
+      "sic": "7372",
+      "sic_description": "Services-Prepackaged Software",
+      "sic_division": "services",
+      "fiscal_year_end": "0630",
+      "filer_category": "Large accelerated filer",
+      "state_of_incorporation": "WA",
+      "jurisdiction": "US",
+      "filings": {
+        "10-K": {
+          "form": "10-K",
+          "accession_number": "0001193125-26-323660",
+          "filing_date": "2026-07-29",
+          "report_date": "2026-06-30",
+          "accepted_at": "2026-07-29T20:08:01.000Z",
+          "primary_document": "msft-20260630.htm",
+          "items": [],
+          "source_uri": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+          "filing_index_uri": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/",
+          "target_sections": [
+            "Item 1. Business",
+            "Item 1A. Risk Factors",
+            "Item 7. Management's Discussion and Analysis",
+            "Item 7A. Quantitative and Qualitative Disclosures About Market Risk"
+          ]
+        },
+        "10-Q": {
+          "form": "10-Q",
+          "accession_number": "0001193125-26-436133",
+          "filing_date": "2026-10-28",
+          "report_date": "2026-09-30",
+          "accepted_at": "2026-10-28T20:07:39.000Z",
+          "primary_document": "msft-20260930.htm",
+          "items": [],
+          "source_uri": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm",
+          "filing_index_uri": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/",
+          "target_sections": [
+            "Part I Item 2. Management's Discussion and Analysis",
+            "Part II Item 1A. Risk Factors"
+          ]
+        },
+        "8-K": {
+          "form": "8-K",
+          "accession_number": "0001193125-26-436122",
+          "filing_date": "2026-10-28",
+          "report_date": "2026-10-28",
+          "accepted_at": "2026-10-28T20:04:44.000Z",
+          "primary_document": "msft-20261028.htm",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "source_uri": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436122/msft-20261028.htm",
+          "filing_index_uri": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436122/",
+          "target_sections": [
+            "Item 2.02. Results of Operations and Financial Condition",
+            "Item 7.01. Regulation FD Disclosure",
+            "Exhibit 99.1 (issuer press release)"
+          ]
+        }
+      }
+    },
+    {
+      "entity_id": "cik:0001018724",
+      "cik": "0001018724",
+      "name": "AMAZON COM INC",
+      "tickers": [
+        "AMZN"
+      ],
+      "primary_ticker": "AMZN",
+      "exchanges": [
+        "Nasdaq"
+      ],
+      "sic": "5961",
+      "sic_description": "Retail-Catalog & Mail-Order Houses",
+      "sic_division": "retail_trade",
+      "fiscal_year_end": "1231",
+      "filer_category": "Large accelerated filer",
+      "state_of_incorporation": "DE",
+      "jurisdiction": "US",
+      "filings": {
+        "10-K": {
+          "form": "10-K",
+          "accession_number": "0001018724-26-000004",
+          "filing_date": "2026-02-06",
+          "report_date": "2025-12-31",
+          "accepted_at": "2026-02-05T23:44:31.000Z",
+          "primary_document": "amzn-20251231.htm",
+          "items": [],
+          "source_uri": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm",
+          "filing_index_uri": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/",
+          "target_sections": [
+            "Item 1. Business",
+            "Item 1A. Risk Factors",
+            "Item 7. Management's Discussion and Analysis",
+            "Item 7A. Quantitative and Qualitative Disclosures About Market Risk"
+          ]
+        },
+        "10-Q": {
+          "form": "10-Q",
+          "accession_number": "0001018724-26-000040",
+          "filing_date": "2026-10-30",
+          "report_date": "2026-09-30",
+          "accepted_at": "2026-10-29T22:20:46.000Z",
+          "primary_document": "amzn-20260930.htm",
+          "items": [],
+          "source_uri": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm",
+          "filing_index_uri": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/",
+          "target_sections": [
+            "Part I Item 2. Management's Discussion and Analysis",
+            "Part II Item 1A. Risk Factors"
+          ]
+        },
+        "8-K": {
+          "form": "8-K",
+          "accession_number": "0001018724-26-000038",
+          "filing_date": "2026-10-29",
+          "report_date": "2026-10-29",
+          "accepted_at": "2026-10-29T20:05:27.000Z",
+          "primary_document": "amzn-20261029.htm",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "source_uri": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000038/amzn-20261029.htm",
+          "filing_index_uri": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000038/",
+          "target_sections": [
+            "Item 2.02. Results of Operations and Financial Condition",
+            "Item 7.01. Regulation FD Disclosure",
+            "Exhibit 99.1 (issuer press release)"
+          ]
+        }
+      }
+    },
+    {
+      "entity_id": "cik:0001318605",
+      "cik": "0001318605",
+      "name": "Tesla, Inc.",
+      "tickers": [
+        "TSLA"
+      ],
+      "primary_ticker": "TSLA",
+      "exchanges": [
+        "Nasdaq"
+      ],
+      "sic": "3711",
+      "sic_description": "Motor Vehicles & Passenger Car Bodies",
+      "sic_division": "manufacturing",
+      "fiscal_year_end": "1231",
+      "filer_category": "Large accelerated filer",
+      "state_of_incorporation": "TX",
+      "jurisdiction": "US",
+      "filings": {
+        "10-K": {
+          "form": "10-K",
+          "accession_number": "0001628280-26-003952",
+          "filing_date": "2026-01-29",
+          "report_date": "2025-12-31",
+          "accepted_at": "2026-01-29T01:55:03.000Z",
+          "primary_document": "tsla-20251231.htm",
+          "items": [],
+          "source_uri": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026003952/tsla-20251231.htm",
+          "filing_index_uri": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026003952/",
+          "target_sections": [
+            "Item 1. Business",
+            "Item 1A. Risk Factors",
+            "Item 7. Management's Discussion and Analysis",
+            "Item 7A. Quantitative and Qualitative Disclosures About Market Risk"
+          ]
+        },
+        "10-Q": {
+          "form": "10-Q",
+          "accession_number": "0001628280-26-066775",
+          "filing_date": "2026-10-22",
+          "report_date": "2026-09-30",
+          "accepted_at": "2026-10-22T00:12:41.000Z",
+          "primary_document": "tsla-20260930.htm",
+          "items": [],
+          "source_uri": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026066775/tsla-20260930.htm",
+          "filing_index_uri": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026066775/",
+          "target_sections": [
+            "Part I Item 2. Management's Discussion and Analysis",
+            "Part II Item 1A. Risk Factors"
+          ]
+        },
+        "8-K": {
+          "form": "8-K",
+          "accession_number": "0001628280-26-066738",
+          "filing_date": "2026-10-21",
+          "report_date": "2026-10-21",
+          "accepted_at": "2026-10-21T20:41:42.000Z",
+          "primary_document": "tsla-20261021.htm",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "source_uri": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026066738/tsla-20261021.htm",
+          "filing_index_uri": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026066738/",
+          "target_sections": [
+            "Item 2.02. Results of Operations and Financial Condition",
+            "Item 7.01. Regulation FD Disclosure",
+            "Exhibit 99.1 (issuer press release)"
+          ]
+        }
+      }
+    },
+    {
+      "entity_id": "cik:0001326801",
+      "cik": "0001326801",
+      "name": "Meta Platforms, Inc.",
+      "tickers": [
+        "META",
+        "METAM"
+      ],
+      "primary_ticker": "META",
+      "exchanges": [
+        "Nasdaq",
+        "Nasdaq"
+      ],
+      "sic": "7370",
+      "sic_description": "Services-Computer Programming, Data Processing, Etc.",
+      "sic_division": "services",
+      "fiscal_year_end": "1231",
+      "filer_category": "Large accelerated filer",
+      "state_of_incorporation": "DE",
+      "jurisdiction": "US",
+      "filings": {
+        "10-K": {
+          "form": "10-K",
+          "accession_number": "0001628280-26-003942",
+          "filing_date": "2026-01-29",
+          "report_date": "2025-12-31",
+          "accepted_at": "2026-01-29T00:13:46.000Z",
+          "primary_document": "meta-20251231.htm",
+          "items": [],
+          "source_uri": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm",
+          "filing_index_uri": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/",
+          "target_sections": [
+            "Item 1. Business",
+            "Item 1A. Risk Factors",
+            "Item 7. Management's Discussion and Analysis",
+            "Item 7A. Quantitative and Qualitative Disclosures About Market Risk"
+          ]
+        },
+        "10-Q": {
+          "form": "10-Q",
+          "accession_number": "0001628280-26-066773",
+          "filing_date": "2026-10-22",
+          "report_date": "2026-09-30",
+          "accepted_at": "2026-10-22T00:00:08.000Z",
+          "primary_document": "meta-20260930.htm",
+          "items": [],
+          "source_uri": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm",
+          "filing_index_uri": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/",
+          "target_sections": [
+            "Part I Item 2. Management's Discussion and Analysis",
+            "Part II Item 1A. Risk Factors"
+          ]
+        },
+        "8-K": {
+          "form": "8-K",
+          "accession_number": "0001628280-26-066700",
+          "filing_date": "2026-10-21",
+          "report_date": "2026-10-19",
+          "accepted_at": "2026-10-21T20:03:35.000Z",
+          "primary_document": "meta-20261019.htm",
+          "items": [
+            "1.01",
+            "2.02",
+            "8.01",
+            "9.01"
+          ],
+          "source_uri": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026066700/meta-20261019.htm",
+          "filing_index_uri": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026066700/",
+          "target_sections": [
+            "Item 2.02. Results of Operations and Financial Condition",
+            "Item 7.01. Regulation FD Disclosure",
+            "Exhibit 99.1 (issuer press release)"
+          ]
+        }
+      }
+    },
+    {
+      "entity_id": "cik:0001730168",
+      "cik": "0001730168",
+      "name": "Broadcom Inc.",
+      "tickers": [
+        "AVGO"
+      ],
+      "primary_ticker": "AVGO",
+      "exchanges": [
+        "Nasdaq"
+      ],
+      "sic": "3674",
+      "sic_description": "Semiconductors & Related Devices",
+      "sic_division": "manufacturing",
+      "fiscal_year_end": "1101",
+      "filer_category": "Large accelerated filer",
+      "state_of_incorporation": null,
+      "jurisdiction": "US",
+      "filings": {
+        "10-K": {
+          "form": "10-K",
+          "accession_number": "0001730168-25-000121",
+          "filing_date": "2025-12-18",
+          "report_date": "2025-11-02",
+          "accepted_at": "2025-12-18T21:04:47.000Z",
+          "primary_document": "avgo-20251102.htm",
+          "items": [],
+          "source_uri": "https://www.sec.gov/Archives/edgar/data/1730168/000173016825000121/avgo-20251102.htm",
+          "filing_index_uri": "https://www.sec.gov/Archives/edgar/data/1730168/000173016825000121/",
+          "target_sections": [
+            "Item 1. Business",
+            "Item 1A. Risk Factors",
+            "Item 7. Management's Discussion and Analysis",
+            "Item 7A. Quantitative and Qualitative Disclosures About Market Risk"
+          ]
+        },
+        "10-Q": {
+          "form": "10-Q",
+          "accession_number": "0001730168-26-000080",
+          "filing_date": "2026-09-10",
+          "report_date": "2026-08-02",
+          "accepted_at": "2026-09-09T21:56:42.000Z",
+          "primary_document": "avgo-20260802.htm",
+          "items": [],
+          "source_uri": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000080/avgo-20260802.htm",
+          "filing_index_uri": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000080/",
+          "target_sections": [
+            "Part I Item 2. Management's Discussion and Analysis",
+            "Part II Item 1A. Risk Factors"
+          ]
+        },
+        "8-K": {
+          "form": "8-K",
+          "accession_number": "0001730168-26-000076",
+          "filing_date": "2026-09-02",
+          "report_date": "2026-09-02",
+          "accepted_at": "2026-09-02T20:26:04.000Z",
+          "primary_document": "avgo-20260902.htm",
+          "items": [
+            "2.02",
+            "8.01",
+            "9.01"
+          ],
+          "source_uri": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000076/avgo-20260902.htm",
+          "filing_index_uri": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000076/",
+          "target_sections": [
+            "Item 2.02. Results of Operations and Financial Condition",
+            "Item 7.01. Regulation FD Disclosure",
+            "Exhibit 99.1 (issuer press release)"
+          ]
+        }
+      }
+    },
+    {
+      "entity_id": "cik:0000059478",
+      "cik": "0000059478",
+      "name": "ELI LILLY & Co",
+      "tickers": [
+        "LLY"
+      ],
+      "primary_ticker": "LLY",
+      "exchanges": [
+        "NYSE"
+      ],
+      "sic": "2834",
+      "sic_description": "Pharmaceutical Preparations",
+      "sic_division": "manufacturing",
+      "fiscal_year_end": "1231",
+      "filer_category": "Large accelerated filer",
+      "state_of_incorporation": "IN",
+      "jurisdiction": "US",
+      "filings": {
+        "10-K": {
+          "form": "10-K",
+          "accession_number": "0000059478-26-000013",
+          "filing_date": "2026-02-12",
+          "report_date": "2025-12-31",
+          "accepted_at": "2026-02-12T18:58:32.000Z",
+          "primary_document": "lly-20251231.htm",
+          "items": [],
+          "source_uri": "https://www.sec.gov/Archives/edgar/data/59478/000005947826000013/lly-20251231.htm",
+          "filing_index_uri": "https://www.sec.gov/Archives/edgar/data/59478/000005947826000013/",
+          "target_sections": [
+            "Item 1. Business",
+            "Item 1A. Risk Factors",
+            "Item 7. Management's Discussion and Analysis",
+            "Item 7A. Quantitative and Qualitative Disclosures About Market Risk"
+          ]
+        },
+        "10-Q": {
+          "form": "10-Q",
+          "accession_number": "0000059478-26-000108",
+          "filing_date": "2026-10-29",
+          "report_date": "2026-09-30",
+          "accepted_at": "2026-10-29T15:35:46.000Z",
+          "primary_document": "lly-20260930.htm",
+          "items": [],
+          "source_uri": "https://www.sec.gov/Archives/edgar/data/59478/000005947826000108/lly-20260930.htm",
+          "filing_index_uri": "https://www.sec.gov/Archives/edgar/data/59478/000005947826000108/",
+          "target_sections": [
+            "Part I Item 2. Management's Discussion and Analysis",
+            "Part II Item 1A. Risk Factors"
+          ]
+        },
+        "8-K": {
+          "form": "8-K",
+          "accession_number": "0000059478-26-000104",
+          "filing_date": "2026-10-29",
+          "report_date": "2026-10-29",
+          "accepted_at": "2026-10-29T11:03:30.000Z",
+          "primary_document": "lly-20261029.htm",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "source_uri": "https://www.sec.gov/Archives/edgar/data/59478/000005947826000104/lly-20261029.htm",
+          "filing_index_uri": "https://www.sec.gov/Archives/edgar/data/59478/000005947826000104/",
+          "target_sections": [
+            "Item 2.02. Results of Operations and Financial Condition",
+            "Item 7.01. Regulation FD Disclosure",
+            "Exhibit 99.1 (issuer press release)"
+          ]
+        }
+      }
+    },
+    {
+      "entity_id": "cik:0001067983",
+      "cik": "0001067983",
+      "name": "BERKSHIRE HATHAWAY INC",
+      "tickers": [
+        "BRK-B",
+        "BRK-A"
+      ],
+      "primary_ticker": "BRK-B",
+      "exchanges": [
+        "NYSE",
+        "NYSE"
+      ],
+      "sic": "6331",
+      "sic_description": "Fire, Marine & Casualty Insurance",
+      "sic_division": "finance_insurance_real_estate",
+      "fiscal_year_end": "1231",
+      "filer_category": "Large accelerated filer",
+      "state_of_incorporation": "DE",
+      "jurisdiction": "US",
+      "filings": {
+        "10-K": {
+          "form": "10-K",
+          "accession_number": "0001193125-26-083899",
+          "filing_date": "2026-03-02",
+          "report_date": "2025-12-31",
+          "accepted_at": "2026-03-02T11:02:28.000Z",
+          "primary_document": "brka-20251231.htm",
+          "items": [],
+          "source_uri": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526083899/brka-20251231.htm",
+          "filing_index_uri": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526083899/",
+          "target_sections": [
+            "Item 1. Business",
+            "Item 1A. Risk Factors",
+            "Item 7. Management's Discussion and Analysis",
+            "Item 7A. Quantitative and Qualitative Disclosures About Market Risk"
+          ]
+        },
+        "10-Q": {
+          "form": "10-Q",
+          "accession_number": "0001193125-26-452412",
+          "filing_date": "2026-11-09",
+          "report_date": "2026-09-30",
+          "accepted_at": "2026-11-09T11:01:15.000Z",
+          "primary_document": "brka-20260930.htm",
+          "items": [],
+          "source_uri": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526452412/brka-20260930.htm",
+          "filing_index_uri": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526452412/",
+          "target_sections": [
+            "Part I Item 2. Management's Discussion and Analysis",
+            "Part II Item 1A. Risk Factors"
+          ]
+        },
+        "8-K": {
+          "form": "8-K",
+          "accession_number": "0001193125-26-452530",
+          "filing_date": "2026-11-09",
+          "report_date": "2026-11-07",
+          "accepted_at": "2026-11-09T11:10:14.000Z",
+          "primary_document": "brka-20261107.htm",
+          "items": [
+            "2.02",
+            "9.01"
+          ],
+          "source_uri": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526452530/brka-20261107.htm",
+          "filing_index_uri": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526452530/",
+          "target_sections": [
+            "Item 2.02. Results of Operations and Financial Condition",
+            "Item 7.01. Regulation FD Disclosure",
+            "Exhibit 99.1 (issuer press release)"
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "schema_version": "1.0.0",
+  "source_id": "edgar-us-issuer-disclosures",
+  "corpus_version": "edgar-sample-v0.1",
+  "name": "SEC EDGAR issuer disclosures (US)",
+  "publisher": "U.S. Securities and Exchange Commission (EDGAR)",
+  "status": "non-production",
+  "purpose": "Approved sample corpus for M1-M5 RAG development and evaluation (chunking, provenance, freshness, hybrid retrieval). Not a production commentary feed; licensed production feeds are chosen later with ADR-0004.",
+  "source_type": "issuer_disclosure",
+  "corpus": "commentary",
+  "jurisdiction": "US",
+  "data_scope": {
+    "tenant_id": "local",
+    "portfolio_id": "default",
+    "access_class": "internal",
+    "note": "D2 default local scope. Source content itself is publicly filed."
+  },
+  "licence": {
+    "basis": "EDGAR public filing content is free to access and reuse, per the SEC Webmaster FAQ.",
+    "reference": "https://www.sec.gov/about/webmaster-frequently-asked-questions",
+    "caveats": [
+      "Third-party copyrighted material embedded in filings (for example industry forms, licensed images or market data) may not be free to reuse. Ingest only the target sections below, which are issuer-authored.",
+      "Do not redistribute the corpus as a product or resell it."
+    ],
+    "attribution": "Source: SEC EDGAR, with the filing accession number and source URI kept on every chunk."
+  },
+  "access": {
+    "endpoints": {
+      "ticker_map": "https://www.sec.gov/files/company_tickers.json",
+      "submissions": "https://data.sec.gov/submissions/CIK{cik10}.json",
+      "filing_document": "https://www.sec.gov/Archives/edgar/data/{cik}/{accession_nodash}/{primary_document}",
+      "filing_index": "https://www.sec.gov/Archives/edgar/data/{cik}/{accession_nodash}/",
+      "bulk_submissions": "https://www.sec.gov/Archives/edgar/daily-index/bulkdata/submissions.zip"
+    },
+    "fair_access": {
+      "reference": "https://www.sec.gov/os/accessing-edgar-data",
+      "user_agent_setting": "SEC_USER_AGENT",
+      "user_agent_format": "<Org Name> <contact email>",
+      "user_agent_rules": "Required on every request; requests without a contact are refused (HTTP 403). Supply it per environment; never commit it to source, logs or traces.",
+      "max_requests_per_second": 10,
+      "client_interval_seconds": 0.15,
+      "retry_on_status": [429, 503],
+      "backoff": "exponential, 2s/4s/8s, then fail",
+      "scaling_note": "Above about 200 companies, prefer the nightly bulk_submissions archive over per-company calls."
+    },
+    "transport": {
+      "https_only": true,
+      "tls_verification": "required; never disabled. Use the certifi CA bundle where the interpreter lacks system roots.",
+      "fail_closed": "A failed, partial or non-JSON response is never cached or ingested; the company is reported as a failure."
+    },
+    "credentials": "none"
+  },
+  "selection": {
+    "universe": "SEC company_tickers.json; one entry per CIK (share classes collapsed).",
+    "ordering": "SEC company_tickers.json order (approximately by market value), deduplicated by CIK.",
+    "target_size": 200,
+    "current_size": 10,
+    "eligibility": {
+      "entity_types": ["operating"],
+      "requires_form": "10-K",
+      "max_10k_age_days": 550,
+      "excluded": "Funds, trusts and foreign private issuers (20-F/40-F filers) until a separate source spec covers them."
+    },
+    "diversification": "Per-SIC-division caps (build_feed.py DIVISION_CAPS), then backfill in size order up to the target."
+  },
+  "content": {
+    "forms": [
+      {
+        "form": "10-K",
+        "role": "annual narrative: business, risks, management view",
+        "sections": ["Item 1. Business", "Item 1A. Risk Factors", "Item 7. Management's Discussion and Analysis", "Item 7A. Quantitative and Qualitative Disclosures About Market Risk"],
+        "freshness_hint": "annual"
+      },
+      {
+        "form": "10-Q",
+        "role": "quarterly management view and updated risks",
+        "sections": ["Part I Item 2. Management's Discussion and Analysis", "Part II Item 1A. Risk Factors"],
+        "freshness_hint": "quarterly"
+      },
+      {
+        "form": "8-K",
+        "role": "event-driven commentary: results and Regulation FD disclosures",
+        "items": ["2.02", "7.01"],
+        "sections": ["Item 2.02. Results of Operations and Financial Condition", "Item 7.01. Regulation FD Disclosure", "Exhibit 99.1 (issuer press release)"],
+        "freshness_hint": "event"
+      }
+    ],
+    "excluded_content": [
+      "Financial statements and auditor reports (Item 8): numbers belong to market/portfolio data, not the RAG corpus.",
+      "Exhibits other than issuer press releases (contracts, indentures, third-party forms).",
+      "Signature blocks, cover pages, tables of contents and XBRL tags."
+    ],
+    "freshness_hint_note": "Hints only. Windows, decay and classes are owned by the deterministic freshness module (freshness-module design); an LLM never decides freshness."
+  },
+  "provenance_mapping": {
+    "note": "Target fields for SourceDocument / Chunk (rag-contracts design). Field names follow that design once Approved.",
+    "source_id": "edgar:{accession_number}:{section_key}",
+    "source_uri": "filing source_uri (primary document URL)",
+    "entity_id": "cik:{cik10}",
+    "ticker": "primary_ticker (all share-class tickers kept in metadata)",
+    "author": "issuer legal name (the filer), never an individual",
+    "published_at": "accepted_at (EDGAR acceptanceDateTime, UTC)",
+    "effective_at": "report_date (period end) where present, else filing_date",
+    "updated_at": "accepted_at of an amendment (/A) that supersedes the section",
+    "ingested_at": "ingestion run time, UTC",
+    "content_hash": "sha256 of the normalised section text",
+    "jurisdiction": "US",
+    "access_class": "data_scope.access_class",
+    "corpus_version": "corpus_version"
+  },
+  "chunking": {
+    "strategy": "Section-aware (one SourceDocument per filing section), then paragraphs; no fixed-window split across headings.",
+    "never_merge": "across issuers, filings or sections"
+  },
+  "data_handling": {
+    "d3": "Public issuer disclosures only; no transcripts, portfolios, account IDs or holdings. Allowed to the embedding provider under D3.",
+    "personal_data": "Filings name officers and directors. Keep names out of telemetry and span attributes; do not build per-person indexes.",
+    "telemetry": "Log source_id and accession numbers only, never chunk text."
+  },
+  "retention": {
+    "raw_cache": ".dev/edgar_raw (git-ignored); deletable at any time and rebuilt by build_feed.py fetch.",
+    "committed": "Only source.json, companies.json (metadata and pointers, no filing text) and build_feed.py.",
+    "filing_text": "Downloaded and sectioned by the M2 rag-ingestion feature, not by this feed."
+  }
+}
